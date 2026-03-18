@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<!--copyright (c)2026 Marx (tm) Kool Pictures!-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Kool Pictures!</title>
+<link rel="icon" type="image/x-icon" href="images/KP!.png">
+<link rel="stylesheet" src="style.css">
+<style>
+    body {
+        background: url('https://www.transparenttextures.com/patterns/stars.png');
+        background-color: #000033;
+        color: lime;
+        font-family: "Comic Sans MS", cursive;
+        text-align: center;
+    }
+
+    h1 {
+        color: yellow;
+        text-shadow: 2px 2px red;
+    }
+
+    .blink {
+        animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+        50% { opacity: 0; }
+    }
+
+    .container {
+        width: 800px;
+        margin: auto;
+        border: 5px double cyan;
+        padding: 10px;
+        background: black;
+    }
+
+    .gallery {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .gallery img {
+        width: 120px;
+        height: 90px;
+        border: 3px solid hotpink;
+        cursor: pointer;
+    }
+
+    .viewer {
+        margin-top: 20px;
+    }
+
+    .viewer img {
+        width: 400px;
+        border: 5px ridge yellow;
+    }
+
+    .footer {
+        margin-top: 20px;
+        font-size: 12px;
+        color: cyan;
+    }
+
+    .counter {
+        margin-top: 10px;
+        color: red;
+    }
+
+    marquee {
+        color: orange;
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 class="blink">Welcome to</h1>
+    <img src="images/Kool Pictures!.png" width="500px">
+
+    <p>Click a picture to view it bigger</p>
+
+    <div class="gallery">
+        <img src="images/mypictures/IMG_0077.jpeg" onclick="showImage(this.src)">
+        <img src="images/mypictures/IMG_0168.jpeg" onclick="showImage(this.src)">
+        <img src="images/mypictures/IMG_0203.jpeg" onclick="showImage(this.src)">
+        <img src="images/mypictures/IMG_0299.jpeg" onclick="showImage(this.src)">
+        <img src="images/mypictures/IMG_0618.jpeg" onclick="showImage(this.src)">
+        <img src="images/mypictures/IMG_1786.jpeg" onclick="showImage(this.src)">
+        <img src="images/mypictures/IMG_1789.jpeg" onclick="showImage(this.src)">
+        <img src="images/mypictures/IMG_1941.jpeg" onclick="showImage(this.src)">
+    </div>
+
+    <div class="viewer">
+        <img id="mainImage" src="images/mypictures/IMG_1941.jpeg">
+    </div>
+
+    <div class="counter">
+        Visitor count: <span id="count">0</span>
+    </div>
+
+    <div class="footer">
+        <img src="images/GOOGLE CHROME.png" width="70">
+        <p>© 2026 Marx(tm)</p>
+    </div>
+
+</div>
+
+<script>
+    function showImage(src) {
+        document.getElementById("mainImage").src = src;
+    }
+
+    // Fake visitor counter
+    let count = localStorage.getItem("visitorCount") || 0;
+    count++;
+    localStorage.setItem("visitorCount", count);
+    document.getElementById("count").innerText = count;
+</script>
+
+</body>
+</html>
